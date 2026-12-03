@@ -266,15 +266,16 @@ footer{background:var(--ink);color:var(--bg);padding-block:36px 48px;margin-top:
   <span class="bal" style="left:3%;top:62%">🎈</span><span class="bal" style="left:44%;top:6%;animation-delay:-2s">🎉</span><span class="bal" style="right:2%;bottom:4%;animation-delay:-4s">🎈</span>
   <div class="ogrid">
     <div class="ocopy">
-      <span class="soon"><i></i><span data-i="o0">Deschidem în curând</span></span>
-      <h2 class="oh" id="oh" data-i="o1" data-html>Deschidem<br><span class="nov">în curând!</span></h2>
-      <span class="badge" data-i="ob">📅 Noiembrie 2026</span>
-      <p class="lead" data-i="o2">Craft Café · Play &amp; Study se deschide în noiembrie, în Lunca Cetățuii. E gata! Rotește caruselul cu pozele reale și vezi unde stau părinții la cafea și unde se joacă cei mici.</p>
+      <span class="soon"><i></i><span data-i="o0">Suntem deschiși</span></span>
+      <h2 class="oh" id="oh" data-i="o1" data-html>Suntem<br><span class="nov">deschiși!</span></h2>
+      <span class="badge" data-i="ob">🕕 L–V 06:00–20:00 · S–D 08:00–20:00</span>
+      <p class="lead" id="pauza" hidden style="font-weight:800" data-i="pz">🎄 Facem o mică pauză ca să pregătim Moș Nicolae. Ne vedem sâmbătă, 5 decembrie!</p>
+      <p class="lead" data-i="o2">Craft Café · Play &amp; Study te așteaptă în Lunca Cetățuii. Rotește caruselul cu pozele reale și vezi unde stau părinții la cafea și unde se joacă cei mici.</p>
       <div class="cta"><button class="btn coral" type="button" id="tourBtn" data-i="o3">Intră în cafenea 👀</button></div>
       <form class="notify" id="anunt" novalidate>
-        <b data-i="n0">Vrei să afli primul când deschidem?</b>
+        <b data-i="n0">Vrei să afli primul ce pregătim?</b>
         <div class="nrow"><input id="nname" autocomplete="name" aria-label="Nume" data-ph="ph3" placeholder="Numele tău"><input id="ncontact" autocomplete="email" aria-label="Telefon sau email" data-ph="ph4" placeholder="Telefon sau email"><button class="btn green" type="submit" data-i="n1">Anunță-mă 🔔</button></div>
-        <small data-i="n2">Folosim datele doar ca să te anunțăm de deschidere.</small>
+        <small data-i="n2">Folosim datele doar ca să te anunțăm despre ateliere și evenimente.</small>
         <div class="out" id="nout" aria-live="polite"></div>
       </form>
     </div>
@@ -433,7 +434,7 @@ footer{background:var(--ink);color:var(--bg);padding-block:36px 48px;margin-top:
         <h2 style="font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800;margin:8px 0 10px" data-i="h6">Hai pe la noi.</h2>
         <div class="fact"><div class="k" data-i="f1">Adresă</div><div class="v">Str. Principală 52-54, bloc 1</div><div>Lunca Cetățuii, com. Ciurea, jud. Iași</div></div>
         <div class="fact"><div class="k" data-i="f2">Telefon / WhatsApp</div><div class="v"><span id="phone">0753 609 479</span> <button class="btn ghost sm" type="button" id="copy" data-i="copy">Copiază</button></div></div>
-        <div class="fact" style="border:0"><div class="k" data-i="f3">Program</div><div class="v" data-i="f3v">L–V 06:00–20:00 · S–D 08:00–20:00</div><div data-i="f3s">Deschidem în noiembrie 2026.</div></div>
+        <div class="fact" style="border:0"><div class="k" data-i="f3">Program</div><div class="v" data-i="f3v">L–V 06:00–20:00 · S–D 08:00–20:00</div><div data-i="f3s">Orice băutură și la pachet.</div></div>
       </div>
       <div class="cbox" style="background:var(--skysoft);display:flex;flex-direction:column;justify-content:space-between;gap:16px">
         <div><h3 style="font-size:1.6rem" data-i="ch">Cum ajungi</h3><p data-i="cp">Suntem la parterul blocului 1 din complexul de pe strada Principală 52-54, cu intrare din stradă. Cu căruciorul intri fără trepte.</p></div>
@@ -474,7 +475,7 @@ const IMG_OK=new Set(["real_bar2","americano", "babyccino", "caffe_latte", "capp
 const im=k=>k&&IMG_OK.has(k)?`images/${k}.jpg`:null;
 const CATIMG={cafea:'cappuccino',reci:'iced_latte',fresh:'fresh_portocale',copii:'babyccino',patiserie:'croissant',seara:'bere'};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const T={en:{o0:"Opening soon",o1:'Opening<br><span class="nov">very soon!</span>',ob:"📅 November 2026",o2:"Craft Café · Play & Study opens in November in Lunca Cetățuii. It is ready! Spin the carousel of real photos and see where parents enjoy a coffee and where the little ones play.",o3:"Step inside 👀",o9:"Real photos · drag to rotate, tap a photo",n0:"Want to hear first when we open?",n1:"Notify me 🔔",n2:"We only use your details to tell you about the opening.",ph3:"Your name",ph4:"Phone or email",w1:"Child's name",w2:"Age",w3:"Your phone",w4:"Save my spot 🎟️",cb0:"Partners",cb1:"Running kids' workshops? Host them with us.",cb2:"We're looking for educators, artists, entertainers and clubs (robotics, science, art, cooking, storytelling, music, English) who want to run weekend workshops at Craft Café. We have a room for 16 kids, a 65″ interactive screen, tables and coffee for parents. We handle promotion and bookings, you bring the workshop.",cb3:"Name / organisation",cb4:"Workshop type",cb5:"Phone or email",cb6:"Tell us briefly about the workshop (age, length, price)",cb7:"Let's work together 🤝",nav1:"The place",nav2:"Menu",nav3:"Birthdays",nav4:"Workshops",nav6:"Mocktail",nav7:"Ideas",navcta:"Book",kick:"Play & Study · Lunca Cetățuii",
+const T={en:{o0:"We are open",o1:'We are<br><span class="nov">open!</span>',ob:"🕕 Mon–Fri 06:00–20:00 · Sat–Sun 08:00–20:00",pz:"🎄 We are taking a short break to get ready for St Nicholas. See you on Saturday, 5 December!",o2:"Craft Café · Play & Study is waiting for you in Lunca Cetățuii. Spin the carousel of real photos and see where parents enjoy a coffee and where the little ones play.",o3:"Step inside 👀",o9:"Real photos · drag to rotate, tap a photo",n0:"Want to hear our news first?",n1:"Notify me 🔔",n2:"We only use your details to tell you about workshops and events.",ph3:"Your name",ph4:"Phone or email",w1:"Child's name",w2:"Age",w3:"Your phone",w4:"Save my spot 🎟️",cb0:"Partners",cb1:"Running kids' workshops? Host them with us.",cb2:"We're looking for educators, artists, entertainers and clubs (robotics, science, art, cooking, storytelling, music, English) who want to run weekend workshops at Craft Café. We have a room for 16 kids, a 65″ interactive screen, tables and coffee for parents. We handle promotion and bookings, you bring the workshop.",cb3:"Name / organisation",cb4:"Workshop type",cb5:"Phone or email",cb6:"Tell us briefly about the workshop (age, length, price)",cb7:"Let's work together 🤝",nav1:"The place",nav2:"Menu",nav3:"Birthdays",nav4:"Workshops",nav6:"Mocktail",nav7:"Ideas",navcta:"Book",kick:"Play & Study · Lunca Cetățuii",
  h1:"Coffee for <span class=\"c1\">you</span>.<br><span class=\"c2\">Play</span> for <span class=\"c3\">them</span>.",lead:"A neighbourhood café with a free play area, a party room and workshops every Saturday. You enjoy a coffee while they climb the loft and ride the slide.",cta1:"Plan their birthday 🎂",cta2:"See the menu",sk1:"🎈 Free play area",sk2:"☕ Cappuccino 12 lei",sk3:"🎨 Saturday workshops",hint:"Grab the balls and throw them 👆",
  k2:"What's inside",h2:"A place built at their height.",p2:"One room, three zones. You can see your child from every seat.",b1k:"Café",b1h:"Specialty coffee, Guatemala 18 g",b1p:"SIM Barista milk or plant milk: oat, almond, coconut, soy. Any drink also to go.",b2h:"Loft, slide, blocks",b2p:"Free play area with a 15 lei/child minimum spend.",b3p:"interactive screen in the Study room",b4p:"seats at parties",b5k:"Fresh & oven",b5h:"Juices pressed to order, warm pastries",b6h:"2–3 hour safari parties and workshops every Saturday",b6p:"We set the table and clean up, you have fun.",
  k3:"Our favourites",h3:"What you'll find at the bar.",p3:"Specialty coffee, juices pressed to order, kids' mocktails and warm pastries. The full menu is at the bar.",free:"Free",mnote:"Ask at the bar for allergens. For kids we have small glasses, paper straws and a low table by the loft.",
@@ -482,7 +483,7 @@ const T={en:{o0:"Opening soon",o1:'Opening<br><span class="nov">very soon!</span
  k5:"Workshops",h5:"Saturdays we build something.",p5:"One hour of play with all materials included. Kids take home what they made. Pick the workshop they like and we'll save a spot.",
  k7:"Mocktail lab",h7:"Invent your mocktail.",p7:"Pick up to three ingredients and watch the glass fill up. Show it to the barista and we make it on the spot.",mreset:"Empty the glass",msave:"I want this mocktail",
  k8:"Ideas & suggestions",h8:"We're building this café together.",p8:"Tell us what you'd like to find here and what to change. We read everything.",m1:"What would you like on the menu?",m2:"Write here",m3:"How do you like the place?",m4:"Another idea for us",fsend:"Send",
- k6:"Contact",h6:"Come say hi.",f1:"Address",f2:"Phone / WhatsApp",copy:"Copy",f3:"Opening hours",f3v:"Mon–Fri 06:00–20:00 · Sat–Sun 08:00–20:00",f3s:"Opening in November 2026.",ch:"Getting here",cp:"We're on the ground floor of block 1 at Strada Principală 52-54, with a street entrance and step-free access for strollers.",map:"Open in Google Maps ↗",foot:"Free play area for guests. Children stay in their parents' care.",ph1:"e.g. pirates, unicorns",ph2:"e.g. their favourite hero"}};
+ k6:"Contact",h6:"Come say hi.",f1:"Address",f2:"Phone / WhatsApp",copy:"Copy",f3:"Opening hours",f3v:"Mon–Fri 06:00–20:00 · Sat–Sun 08:00–20:00",f3s:"Any drink also to go.",ch:"Getting here",cp:"We're on the ground floor of block 1 at Strada Principală 52-54, with a street entrance and step-free access for strollers.",map:"Open in Google Maps ↗",foot:"Free play area for guests. Children stay in their parents' care.",ph1:"e.g. pirates, unicorns",ph2:"e.g. their favourite hero"}};
 const PH={ph1:"ex. pirați, unicorni",ph2:"ex. eroul lui preferat",ph3:"Numele tău",ph4:"Telefon sau email"};
 const ENDPOINT='https://script.google.com/macros/s/AKfycbyyKaQp2P8iH7KXyiiwJo8tCo32R7tPxAbb3OcgWBPolmnXBxR7ERzpUJtfGq2k11TYwA/exec';
 let lang='ro',cat='cafea';
@@ -652,7 +653,7 @@ const SENDING=()=>lang==='ro'?'Se trimite…':'Sending…';
 $('anunt').addEventListener('submit',e=>{e.preventDefault();const o=$('nout'),n=$('nname').value.trim(),c=$('ncontact').value.trim();o.className='out show';
  if(c.length<5){o.textContent=lang==='ro'?'Scrie un telefon sau un email ca să te putem anunța.':'Add a phone or email so we can let you know.';return}
  const isMail=c.includes('@');o.textContent=SENDING();
- send('deschidere',{nume:n,telefon:isMail?'':c,email:isMail?c:'',detalii:'Vrea să fie anunțat la deschidere'}).then(ok=>{
+ send('deschidere',{nume:n,telefon:isMail?'':c,email:isMail?c:'',detalii:'Vrea noutăți despre ateliere și evenimente'}).then(ok=>{
   o.textContent=ok?(lang==='ro'?`Gata${n?', '+n:''}! Ești pe listă și te anunțăm primul. 🎉`:`Done${n?', '+n:''}! You're on the list and will hear first. 🎉`):FAIL()+(n||'')+' '+c;
   if(ok){const r=$('anunt').getBoundingClientRect();party((r.left+r.width/2)/innerWidth,r.top/innerHeight);$('nname').value='';$('ncontact').value=''}})});
 
@@ -667,6 +668,9 @@ $('wf').addEventListener('submit',e=>{e.preventDefault();const o=$('wres'),k=$('
  if(!p){o.textContent=lang==='ro'?'Scrie telefonul tău ca să te putem suna.':'Add your phone so we can call you.';return}
  const list=[...cfSel].map(i=>'• '+window._WSL[i].ro).join('\n');const txt=`Ateliere:\n${list}\nCopil: ${k||'-'}${a?', '+a+' ani':''}\nTelefon: ${p}`;copyTxt(txt);o.textContent=SENDING();
  send('atelier',{nume:k,telefon:p,detalii:txt}).then(ok=>{o.textContent=ok?(lang==='ro'?'Am notat! Te sunăm cu data următorului atelier. 🎟️':'Noted! We\'ll call you with the next workshop date. 🎟️'):FAIL()+txt;if(ok)party(.5,.7)})});
+
+/* pauza 2-4 decembrie 2026: mesajul dispare singur din 5 decembrie */
+if(Date.now()<Date.UTC(2026,11,4,22))$('pauza').hidden=false;
 
 /* opening: confetti when the section comes into view */
 (function(){const s=$('top');if(!s||!('IntersectionObserver' in window))return;let last=0;
