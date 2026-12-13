@@ -828,9 +828,10 @@ setLang(saved==='en'?'en':'ro');
 (()=>{const E=ENDPOINT,DEAD=new Date('2026-12-24T23:59:59+02:00'),P={s1:[50,50,'10:30–13:00'],s2:[50,50,'14:00–16:30'],s3:[50,70,'17:30–20:00']};
 const g=id=>document.getElementById(id);if(!g('pform'))return;let sel=null,free={s1:12,s2:12,s3:12};
 const n=id=>Math.max(0,Math.min(12,parseInt(g(id).value,10)||0));
-function seats(){document.querySelectorAll('#pictura .seats').forEach(s=>{const k=s.dataset.s,v=free[k];s.textContent=v<=0?'Grupă plină':v===1?'Ultimul loc!':v+' locuri libere';s.className='seats'+(v<=0?' none':v<=4?' low':'');s.closest('.pcard').disabled=v<=0})}
+function seats(){document.querySelectorAll('#pictura .seats').forEach(s=>{const k=s.dataset.s,v=free[k];s.textContent=v<=0?'Grupă plină':v===1?'Ultimul loc!':v+' locuri libere';s.className='seats'+(v<=0?' none':v<=4?' low':'');s.closest('.pcard').disabled=v<=0});if(sel)selLabel()}
 function total(){if(!sel){g('ptotal').textContent='Alege grupa ca să vezi totalul';return 0}const t=n('pcopii')*P[sel][0]+n('padulti')*P[sel][1];g('ptotal').textContent='Total: '+t+' lei'+(n('pinsot')?' · însoțitorii intră gratis':'');return t}
-function pick(k){sel=k;document.querySelectorAll('#pictura .pcard').forEach(c=>c.setAttribute('aria-pressed',c.dataset.g===k));g('pgsel').textContent='Grupa aleasă: '+P[k][2]+' · '+(free[k])+' locuri libere';total()}
+function pick(k){sel=k;document.querySelectorAll('#pictura .pcard').forEach(c=>c.setAttribute('aria-pressed',c.dataset.g===k));selLabel();total()}
+function selLabel(){const v=free[sel];g('pgsel').textContent='Grupa aleasă: '+P[sel][2]+' · '+(v<=0?'grupă plină':v===1?'ultimul loc!':v+' locuri libere')}
 document.querySelectorAll('#pictura .pcard').forEach(c=>c.addEventListener('click',()=>{pick(c.dataset.g);g('pform').scrollIntoView({behavior:'smooth',block:'start'})}));
 ['pcopii','padulti','pinsot'].forEach(i=>g(i).addEventListener('input',total));
 function msg(t,ok){const m=g('pmsg');m.textContent=t;m.className='pmsg '+(ok?'ok':'err')}
