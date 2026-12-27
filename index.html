@@ -131,6 +131,23 @@ input:focus,select:focus,textarea:focus{border-color:var(--grape);outline:none}
 .range b{font:800 1.4rem var(--display);min-width:2ch}
 .total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--line);padding-top:14px}
 .total b{font:800 2.2rem var(--display);font-variant-numeric:tabular-nums;color:var(--coral)}
+.cal{border:2px solid var(--line);border-radius:20px;background:var(--bg);padding:12px}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.calh b{font-family:var(--display);font-size:1.05rem}
+.calh button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:800 1.1rem var(--body);cursor:pointer}
+.calh button:disabled{opacity:.35;cursor:default}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.calg>span{font-size:.74rem;font-weight:800;color:var(--muted)}
+.calg button{min-width:0;min-height:44px;padding:2px 0;border:2px solid transparent;border-radius:12px;background:var(--paper);color:var(--ink);font:700 .95rem/1.1 var(--body);cursor:pointer}
+.calg button small{display:block;font-size:.62rem;font-weight:800;color:var(--grape)}
+.calg button:disabled{background:transparent;color:var(--muted);opacity:.55;cursor:default}
+.calg button.oc:disabled{background:var(--coralsoft);opacity:1;text-decoration:line-through}
+.calg button.oc small{color:#a52c43;display:inline-block;width:100%;text-decoration:none}
+.calg button:not(:disabled):hover{border-color:var(--grape)}
+.calg button[aria-pressed="true"]{background:var(--grape);color:#fff}
+.calg button[aria-pressed="true"] small{color:#fff}
+.cald{margin:8px 0 0;font-size:.84rem;font-weight:700;color:var(--muted)}
+@media (max-width:420px){.cal{padding:8px}.calg{gap:2px}.calg button small{font-size:.54rem}}
 .nav2{display:flex;justify-content:space-between;gap:10px}
 .out{display:none;background:var(--leaf);border-radius:16px;padding:14px;font-size:.9rem;white-space:pre-wrap;font-weight:600}
 .out.show{display:block}
@@ -435,9 +452,9 @@ footer{background:var(--ink);color:var(--bg);padding-block:36px 48px;margin-top:
             <div class="nav2"><button class="btn ghost" type="button" data-go="0" data-i="back">← Înapoi</button><button class="btn green" type="button" data-go="2" data-i="next2">Alege data →</button></div>
           </div>
           <div class="pane" data-pane="2" hidden>
-            <div class="fr">
-              <label for="bdate"><span data-i="l6">Data</span><input id="bdate" type="date"></label>
-              <label for="btime"><span data-i="l7">Ora</span><select id="btime"><option>10:00</option><option selected>11:00</option><option>14:00</option><option>16:30</option></select></label>
+            <div class="fr" style="grid-template-columns:1fr">
+              <div><div style="font-weight:800;font-size:.86rem;margin-bottom:8px" data-i="l6">Data</div><input id="bdate" type="hidden"><div class="cal" id="bcal"></div></div>
+              <label for="btime"><span data-i="l7">Ora</span><select id="btime"><option value="10:00">10:00</option><option value="11:00" selected>11:00</option><option value="14:00">14:00</option><option value="16:30">16:30</option></select><span class="cald" id="bfree" aria-live="polite"></span></label>
             </div>
             <label for="bparent"><span data-i="l8">Numele tău</span><input id="bparent" autocomplete="name"></label>
             <label for="bphone"><span data-i="l9">Telefonul tău</span><input id="bphone" type="tel" autocomplete="tel"></label>
@@ -603,7 +620,30 @@ function updB(){$('kidsv').textContent=kids();const g=grand(),t=fmt(g);$('total'
  const n=$('bname').value.trim()||(lang==='ro'?'campionule':'champ');$('cakeTitle').textContent=(lang==='ro'?'La mulți ani, ':'Happy birthday, ')+n+'!';
  const a=+age.value;$('cakeSub').textContent=`${a} ${lang==='ro'?(a===1?'an':'ani'):(a===1?'year':'years')} · ${themeName()} · ${charName()}`;
  cake&&cake.update(a,$('bchar').value.trim()?'⭐':ch.e)}
-function go(s){document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=+p.dataset.pane!==s);document.querySelectorAll('.stepb').forEach(b=>b.setAttribute('aria-current',+b.dataset.step===s?'step':'false'));if(s===1){renderPkgs();renderX();updB()}}
+/* party calendar: hours already taken come from the café's events list (only date and hours) */
+const OCUPAT_URL='https://script.google.com/macros/s/AKfycbwGSjgWLOR82nOCzQpapgQaPcgOQGSvWXFWlIwg_IMf_16bG00rwqDDdKWJhxt5zR1B/exec?action=ocupat',PETRECERE=150;
+let ocupat=[],calY=0,calM=0,calGata=null;
+const hm=h=>+h.slice(0,2)*60+ +h.slice(3,5),isoD=(y,m,d)=>y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+const aziIasi=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Bucharest',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const acumIasi=()=>hm(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Bucharest',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()));
+const oreP=()=>[...$('btime').options].map(o=>o.value);
+const liberaOra=(d,h)=>!(d===aziIasi()&&hm(h)<=acumIasi())&&!ocupat.some(e=>e.data===d&&(!e.start||(hm(h)<hm(e.sfarsit)&&hm(e.start)<hm(h)+PETRECERE)));
+const dataText=d=>new Intl.DateTimeFormat(lang==='ro'?'ro-RO':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
+function incarcaOcupat(){return calGata=calGata||fetch(OCUPAT_URL).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;ocupat=j.ocupat||[]}).catch(()=>{calGata=null}).then(()=>{const d=$('bdate').value;if(d&&!oreP().some(h=>liberaOra(d,h)))$('bdate').value='';renderCal()})}
+function renderCal(){const c=$('bcal'),t=aziIasi(),ty=+t.slice(0,4),tm=+t.slice(5,7)-1;if(!calY){calY=ty;calM=tm}
+ const ro=lang==='ro',sel=$('bdate').value,k=(calY-ty)*12+calM-tm,z=(new Date(Date.UTC(calY,calM,1)).getUTCDay()+6)%7,n=new Date(Date.UTC(calY,calM+1,0)).getUTCDate();
+ const luna=new Intl.DateTimeFormat(ro?'ro-RO':'en-GB',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(calY,calM,15)));
+ let h=`<div class="calh"><button type="button" data-m="-1" aria-label="${ro?'Luna anterioară':'Previous month'}" ${k<=0?'disabled':''}>←</button><b aria-live="polite">${luna}</b><button type="button" data-m="1" aria-label="${ro?'Luna următoare':'Next month'}" ${k>=11?'disabled':''}>→</button></div><div class="calg">`;
+ h+=(ro?['L','Ma','Mi','J','V','S','D']:['Mo','Tu','We','Th','Fr','Sa','Su']).map(x=>`<span aria-hidden="true">${x}</span>`).join('');
+ for(let i=1;i<=n;i++){const d=isoD(calY,calM,i),tr=d<t,lib=tr?[]:oreP().filter(o=>liberaOra(d,o)),oc=!tr&&!lib.length,part=!tr&&!oc&&ocupat.some(e=>e.data===d)&&lib.length<oreP().length;
+  h+=`<button type="button" data-d="${d}" class="${oc?'oc':''}" ${i===1?`style="grid-column:${z+1}"`:''} ${tr||oc?'disabled':''} aria-pressed="${d===sel}" aria-label="${dataText(d)}${oc?(ro?', ocupat':', taken'):part?(ro?', parțial ocupat':', partly taken'):''}">${i}${oc?`<small>${ro?'ocupat':'taken'}</small>`:part?`<small>${ro?'parțial':'partly'}</small>`:''}</button>`}
+ c.innerHTML=h+'</div>'+(sel?`<p class="cald">${ro?'Ai ales':'Picked'}: ${dataText(sel)}</p>`:'');
+ c.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{calM+=+b.dataset.m;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}const m=b.dataset.m;renderCal();const f=c.querySelector(`[data-m="${m}"]`);if(f&&!f.disabled)f.focus()});
+ c.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{$('bdate').value=b.dataset.d;renderCal();c.querySelector(`[data-d="${b.dataset.d}"]`).focus()});
+ [...$('btime').options].forEach(o=>{const l=!sel||liberaOra(sel,o.value);o.disabled=!l;o.textContent=o.value+(l?'':ro?' · ocupat':' · taken')});
+ if(sel&&$('btime').selectedOptions[0].disabled){const p=[...$('btime').options].find(o=>!o.disabled);if(p)$('btime').value=p.value}
+ $('bfree').textContent=sel&&[...$('btime').options].some(o=>o.disabled)?(ro?'O parte din ore sunt ocupate.':'Some hours are taken.'):''}
+function go(s){document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=+p.dataset.pane!==s);document.querySelectorAll('.stepb').forEach(b=>b.setAttribute('aria-current',+b.dataset.step===s?'step':'false'));if(s===1){renderPkgs();renderX();updB()}if(s===2){renderCal();incarcaOcupat()}}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));document.querySelectorAll('.stepb').forEach(b=>b.onclick=()=>go(+b.dataset.step));
 ['bname','btheme','bchar'].forEach(id=>$(id).addEventListener('input',()=>{renderChips();updB()}));age.addEventListener('change',updB);$('bkids').addEventListener('input',()=>{renderPkgs();renderX();updB()});
 
@@ -611,6 +651,7 @@ const FX=window.confetti?confetti.create($('fx'),{resize:true}):null;
 function party(x,y,cols){if(!FX)return;const c=cols&&cols.length?cols:['#f2647a','#ffd23f','#2b86d9','#1d6b4a','#7b5cd6','#f39a23'];FX({particleCount:140,spread:90,startVelocity:45,origin:{x,y},colors:c});setTimeout(()=>FX({particleCount:80,angle:60,spread:60,origin:{x:0,y:.8},colors:c}),180);setTimeout(()=>FX({particleCount:80,angle:120,spread:60,origin:{x:1,y:.8},colors:c}),300)}
 $('bf').addEventListener('submit',e=>{e.preventDefault();const o=$('bout');const d=$('bdate').value,p=$('bphone').value.trim();o.className='out show';
  if(!d||!p){o.textContent=lang==='ro'?'Alege data și scrie telefonul tău, apoi trimite din nou.':'Pick a date and add your phone, then send again.';return}
+ if(!liberaOra(d,$('btime').value)){renderCal();o.textContent=lang==='ro'?'Ora aleasă e deja ocupată. Alege altă oră sau altă zi, apoi trimite din nou.':'That time is already taken. Pick another time or day, then send again.';return}
  const txt=lang==='ro'?`Bună! Vreau să rezerv petrecerea pentru ${$('bname').value.trim()} (${age.value} ani).\nData: ${d}, ora ${$('btime').value}\nTema: ${themeName()} · Personaj: ${charName()}\nPachet: ${pkg().ro}, ${kids()} copii${pkgK!=='loc'?', meniu '+km.ro:''}\nExtra: ${lines().slice(pkgK!=='loc'?2:1).map(l=>l[0]).join(', ')||'—'}\nTotal estimat ${fmt(grand())} (avans 30%: ${fmt(Math.round(grand()*.3))})\nNume: ${$('bparent').value.trim()} · Telefon: ${p}`:`Hi! I'd like to book a party for ${$('bname').value.trim()} (turning ${age.value}).\nDate: ${d}, ${$('btime').value}\nTheme: ${themeName()} · Character: ${charName()}\nPackage: ${pkg().en}, ${kids()} kids${pkgK!=='loc'?', '+km.en:''}\nExtras: ${lines().slice(pkgK!=='loc'?2:1).map(l=>l[0]).join(', ')||'—'}\nEstimated total ${fmt(grand())} (30% deposit: ${fmt(Math.round(grand()*.3))})\nName: ${$('bparent').value.trim()} · Phone: ${p}`;
  copyTxt(txt);o.textContent=SENDING();party(.5,.6);
  send('petrecere',{nume:$('bparent').value.trim(),telefon:p,detalii:txt}).then(ok=>{o.textContent=ok?(lang==='ro'?'Am primit cererea! Te sunăm în aceeași zi ca să confirmăm. 🎉\n\n':'Request received! We\'ll call you the same day to confirm. 🎉\n\n')+txt:FAIL()+txt})});
@@ -649,7 +690,7 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText('0753609479'
 const POL=[['cappuccino','Cappuccino 12'],['fresh_portocale','Fresh 10'],['savana','Savana Punch 12'],['croissant','Croissant 8'],['lungo','Lungo 8'],['espresso','Espresso 8'],['americano','Americano 9'],['iced_latte','Iced latte 13'],['frappe_inghetata','Frappé 15']];
 function renderPolas(){const w=$('polas');if(!w)return;const have=POL.filter(p=>IMG_OK.has(p[0])).slice(0,3);w.innerHTML=have.map(p=>`<div class="pola"><img src="images/${p[0]}.jpg" alt=""><span>${p[1].replace(/ [0-9]+$/,'')}</span></div>`).join('');if(window.VanillaTilt&&!RM&&matchMedia('(hover:hover)').matches){w.style.pointerEvents='auto';VanillaTilt.init(w.querySelectorAll('.pola'),{max:12,speed:400,scale:1.06})}}
 renderPolas();
-function setLang(l){lang=l;document.documentElement.lang=l;document.querySelectorAll('[data-i]').forEach(e=>{const v=tr(e.dataset.i);if(e.hasAttribute('data-html'))e.innerHTML=v;else e.textContent=v});
+function setLang(l){lang=l;renderCal();document.documentElement.lang=l;document.querySelectorAll('[data-i]').forEach(e=>{const v=tr(e.dataset.i);if(e.hasAttribute('data-html'))e.innerHTML=v;else e.textContent=v});
  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=l==='ro'?PH[e.dataset.ph]:T.en[e.dataset.ph]);
  ['ro','en'].forEach(x=>$('lang-'+x).setAttribute('aria-pressed',x===l));try{localStorage.setItem('cc-lang',l)}catch(e){}
  renderTabs();renderBoard();renderChips();renderPkgs();updB();renderWS();renderMix();renderFb();window.onLang&&window.onLang()}
